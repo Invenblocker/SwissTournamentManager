@@ -3,8 +3,7 @@
     public interface IEntry : IComparable<IEntry>
     {
         public string Name { get; }
-        public int Score { get; }
-        public int BuchholzScore { get; }
-        public IMatchup[] Matcups { get; }
+        public double Score { get; set; }
+        public double BuchholzScore { get; set; }
     }
 }
