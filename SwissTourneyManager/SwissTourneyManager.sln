@@ -17,6 +17,16 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Control", "Control\Control.
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Data", "Data\Data.csproj", "{52902978-3AA2-4B27-82A0-CDD49F6E5B18}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6E059BC8-377A-4900-B353-1CD86B8177B6} = {6E059BC8-377A-4900-B353-1CD86B8177B6}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestConsole", "TestConsole\TestConsole.csproj", "{A23D0C0C-C205-4316-86F4-8890F89C528D}"
+	ProjectSection(ProjectDependencies) = postProject
+		{52902978-3AA2-4B27-82A0-CDD49F6E5B18} = {52902978-3AA2-4B27-82A0-CDD49F6E5B18}
+		{6E059BC8-377A-4900-B353-1CD86B8177B6} = {6E059BC8-377A-4900-B353-1CD86B8177B6}
+		{DBE35FB5-60FB-4829-B014-5A701568B8FA} = {DBE35FB5-60FB-4829-B014-5A701568B8FA}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -40,6 +50,10 @@ Global
 		{52902978-3AA2-4B27-82A0-CDD49F6E5B18}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{52902978-3AA2-4B27-82A0-CDD49F6E5B18}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{52902978-3AA2-4B27-82A0-CDD49F6E5B18}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A23D0C0C-C205-4316-86F4-8890F89C528D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A23D0C0C-C205-4316-86F4-8890F89C528D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A23D0C0C-C205-4316-86F4-8890F89C528D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A23D0C0C-C205-4316-86F4-8890F89C528D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

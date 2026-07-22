@@ -10,6 +10,6 @@ namespace Interfaces
     {
         public IEntry FirstEntry { get; }
         public IEntry SecondEntry { get; }
-        public Result Result { get; }
+        public MatchupResult Result { get; }
     }
 }

@@ -12,9 +12,9 @@ namespace Control
         internal Entry firstEntry, secondEntry;
         public IEntry FirstEntry {  get { return firstEntry; } }
         public IEntry SecondEntry { get { return secondEntry; } }
-        public Result Result { get; set; }
+        public MatchupResult Result { get; set; }
 
-        public Matchup (Entry firstEntry, Entry secondEntry, Result result = Result.Pending)
+        public Matchup (Entry firstEntry, Entry secondEntry, MatchupResult result = MatchupResult.Pending)
         {
             this.firstEntry = firstEntry;
             this.secondEntry = secondEntry;

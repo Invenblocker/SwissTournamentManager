@@ -71,13 +71,13 @@ namespace Control
                 {
                     switch (matchup.Result)
                     {
-                        case Result.FirstWins:
+                        case MatchupResult.FirstWins:
                             matchup.FirstEntry.Score += 1;
                             break;
-                        case Result.SecondWins:
+                        case MatchupResult.SecondWins:
                             matchup.SecondEntry.Score += 1;
                             break;
-                        case Result.Draw:
+                        case MatchupResult.Draw:
                             matchup.FirstEntry.Score += 0.5;
                             matchup.SecondEntry.Score += 0.5;
                             break;
@@ -91,13 +91,13 @@ namespace Control
                 {
                     switch (matchup.Result)
                     {
-                        case Result.FirstWins:
+                        case MatchupResult.FirstWins:
                             matchup.FirstEntry.BuchholzScore += matchup.SecondEntry.Score;
                             break;
-                        case Result.SecondWins:
+                        case MatchupResult.SecondWins:
                             matchup.SecondEntry.BuchholzScore += matchup.FirstEntry.Score;
                             break;
-                        case Result.Draw:
+                        case MatchupResult.Draw:
                             matchup.FirstEntry.BuchholzScore += matchup.SecondEntry.Score / 2;
                             matchup.SecondEntry.BuchholzScore += matchup.FirstEntry.Score / 2;
                             break;
@@ -121,7 +121,7 @@ namespace Control
             Matchup[] lastRound = matchups[matchups.Length - 1];
             foreach (Matchup matchup in lastRound)
             {
-                if (matchup.Result == Result.Pending) return false;
+                if (matchup.Result == MatchupResult.Pending) return false;
             }
 
             return true;
@@ -157,13 +157,13 @@ namespace Control
                         pastMatches[matchup.secondEntry][roundNumber] = matchup.firstEntry;
                         switch (matchup.Result)
                         {
-                            case Result.FirstWins:
+                            case MatchupResult.FirstWins:
                                 matchup.FirstEntry.Score += 1;
                                 break;
-                            case Result.SecondWins:
+                            case MatchupResult.SecondWins:
                                 matchup.SecondEntry.Score += 1;
                                 break;
-                            case Result.Draw:
+                            case MatchupResult.Draw:
                                 matchup.FirstEntry.Score += 0.5;
                                 matchup.SecondEntry.Score += 0.5;
                                 break;
@@ -178,13 +178,13 @@ namespace Control
                     {
                         switch (matchup.Result)
                         {
-                            case Result.FirstWins:
+                            case MatchupResult.FirstWins:
                                 matchup.FirstEntry.BuchholzScore += matchup.SecondEntry.Score;
                                 break;
-                            case Result.SecondWins:
+                            case MatchupResult.SecondWins:
                                 matchup.SecondEntry.BuchholzScore += matchup.FirstEntry.Score;
                                 break;
-                            case Result.Draw:
+                            case MatchupResult.Draw:
                                 matchup.FirstEntry.BuchholzScore += matchup.SecondEntry.Score / 2;
                                 matchup.SecondEntry.BuchholzScore += matchup.FirstEntry.Score / 2;
                                 break;

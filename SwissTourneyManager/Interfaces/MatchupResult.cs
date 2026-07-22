@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Interfaces
 {
-    public enum Result
+    public enum MatchupResult
     {
-        FirstWins, SecondWins, Draw, Pending
+        Pending, FirstWins, SecondWins, Draw
     }
 }
