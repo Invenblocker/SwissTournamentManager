@@ -30,5 +30,17 @@ namespace Control
                 }
             }
         }
+
+        public Entry(IEntry data)
+        {
+            this.Name = data.Name;
+            this.Score = data.Score;
+            this.BuchholzScore = data.BuchholzScore;
+        }
+
+        public override string ToString()
+        {
+            return Name + ", " + Score + " (" + BuchholzScore + ")";
+        }
     }
 }

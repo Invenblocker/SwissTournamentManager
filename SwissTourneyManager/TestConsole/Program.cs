@@ -1,4 +1,5 @@
 ﻿// See https://aka.ms/new-console-template for more information
+using Control;
 using Data;
 using Interfaces;
 
@@ -17,26 +18,29 @@ class Program
             path = Console.ReadLine();
         }
         TourneyLoader loader = new TourneyLoader(path);
+        TourneyListing tourney = new TourneyListing(loader.Tourney);
         Console.WriteLine("\nThe entries in the tournament are:");
-        for (int i = 0; i < loader.Tourney.Entries.Length; i++)
+        IEntry[] ranking = tourney.GenerateRanking();
+        for (int i = 0; i < ranking.Length; i++)
         {
-            Console.Write(i + 1);
-            Console.WriteLine(". " + loader.Tourney.Entries[i].Name);
+            Console.WriteLine((i + 1).ToString() + ". " + ranking[i].Name + ": " + ranking[i].Score + " (" + ranking[i].BuchholzScore + ")");
         }
 
+        tourney.GenerateRound();
+
         Console.WriteLine("\n\nThe matchups in the tournament have been:");
-        for (int a = 0; a < loader.Tourney.Matchups.Length; a++)
+        for (int a = 0; a < tourney.Matchups.Length; a++)
         {
             Console.WriteLine("Round " + (a+1).ToString() + ".");
-            for (int b = 0; b < loader.Tourney.Matchups[a].Length; b++)
+            for (int b = 0; b < tourney.Matchups[a].Length; b++)
             {
                 Console.Write(b + 1);
-                IMatchup matchup = loader.Tourney.Matchups [a][b];
+                IMatchup matchup = tourney.Matchups [a][b];
                 Console.Write(". " + matchup.FirstEntry.Name + " vs. " + matchup.SecondEntry.Name + ": ");
                 switch (matchup.Result)
                 {
                     case MatchupResult.Pending:
-                        Console.WriteLine("Result pendinng");
+                        Console.WriteLine("Result pending");
                         break;
                     case MatchupResult.FirstWins:
                         Console.WriteLine(matchup.FirstEntry.Name + " wins");

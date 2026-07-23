@@ -54,7 +54,31 @@ namespace Control
             }    
         }
 
+        public TourneyListing(ITourneyListing data)
+        {
+            IEntry[] entryData = data.Entries;
+            IMatchup[][] matchupData = data.Matchups;
+            entries = new Entry[entryData.Length];
+            Dictionary<IEntry, Entry> entryMap = new Dictionary<IEntry, Entry>();
 
+            for (int i = 0; i < entries.Length; i++)
+            {
+                entries[i] = new Entry(entryData[i]);
+                entryMap.Add(entryData[i], entries[i]);
+            }
+
+            matchups = new Matchup[matchupData.Length][];
+
+            for (int a = 0; a < matchups.Length; a++)
+            {
+                matchups[a] = new Matchup[matchupData[a].Length];
+                for (int b = 0; b < matchups[a].Length; b++)
+                {
+                    IMatchup matchup = matchupData[a][b];
+                    matchups[a][b] = new Matchup(entryMap[matchup.FirstEntry], entryMap[matchup.SecondEntry], matchup.Result);
+                }
+            }
+        }
 
 
         public IEntry[] GenerateRanking()
@@ -108,7 +132,8 @@ namespace Control
             Entry[] entries = new Entry[Entries.Length];
             this.entries.CopyTo(entries, 0);
 
-            entries.OrderDescending();
+            Array.Sort(entries);
+            Array.Reverse(entries);
 
             return entries;
         }
@@ -116,7 +141,6 @@ namespace Control
         public bool ReadyForNewRound()
         {
             if (matchups.Length <= 0) return true;
-            if (matchups.Length >= entries.Length - 1) return false;
 
             Matchup[] lastRound = matchups[matchups.Length - 1];
             foreach (Matchup matchup in lastRound)
@@ -192,7 +216,8 @@ namespace Control
                     }
                 }
 
-                entries.Order();
+                Array.Sort(entries);
+                Array.Reverse(entries);
                 
                 List<Pairing> pairings = new List<Pairing>();
 
@@ -230,7 +255,7 @@ namespace Control
                     Entry secondEntry = null;
                     for (int i = rivalIndex; (i < entries.Length) && secondEntry == null; i++)
                     {
-                        if ((!pastMatches[firstEntry].Contains(entries[i])) && (IndexAvailable(i)))
+                        if ((!pastMatches[firstEntry].Contains(entries[i])) && (i > firstIndex) && (IndexAvailable(i)))
                         {
                             secondEntry = entries[i];
                             rivalIndex = i;
@@ -256,22 +281,23 @@ namespace Control
                 IMatchup[] output = new IMatchup[pairings.Count];
                 for (int i = 0; i < pairings.Count; i++)
                 {
-                    newRound[i] = new Matchup(pairings[i].firstEntry, pairings[i].secondEntry);
+                    newRound[i] = new Matchup(pairings[pairings.Count - i - 1].firstEntry, pairings[pairings.Count - i - 1].secondEntry);
                     output[i] = newRound[i];
                 }
 
-                Matchup[][] newMatchups = new Matchup[this.matchups.Length][];
+                Matchup[][] newMatchups = new Matchup[this.matchups.Length + 1][];
                 for (int i = 0; i < this.matchups.Length; i++)
                 {
                     newMatchups[i] = this.matchups[i];
                 }
                 newMatchups[matchups.Length] = newRound;
+                matchups = newMatchups;
 
                 return output;
             }
             else
             {
-                return null;
+                return matchups[matchups.Length - 1];
             }
         }
 
